@@ -1,4 +1,4 @@
-DEVICES := crown cronos checkers athena biscuit donut radar cannoli
+DEVICES := crown cronos checkers athena biscuit donut radar cannoli rook
 
 .PHONY: sync docker stage test check $(DEVICES)
 
