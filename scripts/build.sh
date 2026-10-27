@@ -69,6 +69,7 @@ device_name() {
     donut) echo "Echo Dot (3rd gen)" ;;
     radar) echo "Echo (2nd gen)" ;;
     cannoli) echo "Echo Dot (5th gen)" ;;
+    rook) echo "Echo Spot (1st gen)" ;;
   esac
 }
 
