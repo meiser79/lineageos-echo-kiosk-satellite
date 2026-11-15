@@ -20,7 +20,7 @@ A device checks the upstream repository for releases. To check your fork instead
 adb shell setprop persist.echo.ota.releases "https://api.github.com/repos/<owner>/lineageos-echo-kiosk-satellite/releases?per_page=100"
 ```
 
-Use `persist.biscuit.ota.releases` on the Echo Dot.
+Use `persist.biscuit.ota.releases` on the Echo Dot. The Echo Spot's image sets `persist.echo.ota.releases` to this repository's releases already, in `device/rook/device.mk`. A fork that releases the Spot changes the address there.
 
 ## Each release
 
