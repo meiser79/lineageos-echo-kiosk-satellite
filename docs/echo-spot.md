@@ -130,7 +130,7 @@ EchoService downloads the release and checks it against GitHub's checksum and th
 
 An update installs only from TWRP 3.7.0_9-0. With any other TWRP it writes nothing and starts Android again, and Home Assistant and Kiosk Satellite show why. Install the release by hand from TWRP then, with the steps in [Installing](#installing), leaving out `twrp wipe data`.
 
-EchoService checks for a new release a minute after every boot. Kiosk Satellite asks it to check again twice a day. [Updates from your own server](offline-updates.md) covers a Spot on a network without Internet access. [System updates](#system-updates) covers the same from adb.
+EchoService checks for a new release a minute after every boot. Kiosk Satellite asks it to check again twice a day. The Spot looks for releases in [meiser79/lineageos-echo-kiosk-satellite](https://github.com/meiser79/lineageos-echo-kiosk-satellite/releases), which has the Spot's releases, and installs only releases signed with that repository's key. [Updates from your own server](offline-updates.md) covers a Spot on a network without Internet access. [System updates](#system-updates) covers the same from adb.
 
 If installing an update from Home Assistant or Kiosk Satellite does nothing, check that Kiosk Satellite is the device owner. EchoService only takes an update from the device owner:
 
