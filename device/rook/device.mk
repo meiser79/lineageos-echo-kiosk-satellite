@@ -57,3 +57,11 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.echo.ble_scan_balanced_window_ms=30 \
     ro.echo.ble_scan_balanced_interval_ms=120
+
+# System updates from this repository's releases, which have the Spot's
+# images and are signed with the key in common/ota/release-key.pem. The
+# upstream repository has no rook releases. A value set with setprop stays,
+# since the persistent properties in /data load after this default. No
+# ?per_page=100: the build splits a property at every = and drops the value.
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    persist.echo.ota.releases=https://api.github.com/repos/meiser79/lineageos-echo-kiosk-satellite/releases
