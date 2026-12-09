@@ -35,6 +35,8 @@ import java.security.PublicKey;
 import java.security.Signature;
 import java.security.spec.X509EncodedKeySpec;
 import java.util.Properties;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
@@ -83,6 +85,14 @@ final class SystemUpdate {
     // Written by releasetools.py: the release the zip holds.
     private static final String RELEASE_PROP = "META-INF/com/kiosk-satellite/release.prop";
     private static final String DEVICE = SystemProperties.get("ro.product.device", "");
+    // What Kiosk Satellite calls the image, such as LineageOS for the Echo
+    // Show 5 (1st Gen): the model without the (KS) mark the image adds, with
+    // the generation in parentheses.
+    private static final String TITLE = "LineageOS for the " + deviceName(
+            SystemProperties.get("ro.product.model", ""));
+    // A GitHub releases list names its repository.
+    private static final Pattern GITHUB_RELEASES =
+            Pattern.compile("^https://api\\.github\\.com/repos/([^/]+/[^/?#]+)/releases\\b.*");
     // Each Echo has releases of its own, tagged with its codename.
     private static final String TAG_PREFIX = DEVICE + "-";
 
@@ -137,6 +147,8 @@ final class SystemUpdate {
             json.put("error", mError);
             json.put("checkError", mCheckError);
             json.put("checked", mChecked);
+            json.put("title", TITLE);
+            json.put("repository", repository(releasesSource()));
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }
@@ -326,10 +338,29 @@ final class SystemUpdate {
         }
     }
 
+    /** Echo Show 5 1st Gen (KS) as Echo Show 5 (1st Gen). */
+    static String deviceName(String model) {
+        return model.replace(" (KS)", "").trim()
+                .replaceAll(" (\\d+(?:st|nd|rd|th)) Gen$", " ($1 Gen)");
+    }
+
+    private static String releasesSource() {
+        String source = SystemProperties.get(RELEASES_PROPERTY, "");
+        return source.isEmpty() ? RELEASES : source;
+    }
+
+    /**
+     * The GitHub page of the repository the releases come from, for Kiosk
+     * Satellite to link to. Empty for a releases list on another server.
+     */
+    static String repository(String source) {
+        Matcher m = GITHUB_RELEASES.matcher(source);
+        return m.matches() ? "https://github.com/" + m.group(1) : "";
+    }
+
     private void fetchReleases() throws IOException, JSONException {
         int[] current = parseVersion(mCurrent);
-        String source = SystemProperties.get(RELEASES_PROPERTY, "");
-        if (source.isEmpty()) source = RELEASES;
+        String source = releasesSource();
         JSONArray releases = new JSONArray(new String(get(source, 4 * 1024 * 1024), "UTF-8"));
         int[] newest = null;
         String latest = "", url = "", zipUrl = "", sigUrl = "", digest = "";
