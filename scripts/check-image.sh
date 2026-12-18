@@ -270,6 +270,7 @@ case "$DEVICE" in
     # Its Broadcom Wi-Fi driver (kernel/amazon/bcmdhd), which init.insmod.cfg loads.
     must_have "vendor/lib/modules/amzn-bcmdhd\.ko$"
     expect default_prop ro.echo.hostname echo-spot-ks
+    expect default_prop ro.echo.mics 4
     # No privacy chip and no light for one: Android's usual button.
     expect default_prop ro.echo.privacy_hold ""
     expect default_prop ro.config.power_privacy_state ""
