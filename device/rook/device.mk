@@ -26,6 +26,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.vendor.amznaec.engine=2 \
     ro.vendor.amznaec.gain_db=20
 
+# The microphones in the stream the echo canceller reads. echo_service mic
+# picks which one Kiosk Satellite hears.
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.echo.mics=4
+
 # Amazon's ASR and Voice pipelines in passthrough, as on the Echo Show 5: its
 # own echo canceller, beamformer and level normalization would change the
 # echo as they adapt. The Spot has no EchoParts, so the HAL wrapper sends every plain mic
