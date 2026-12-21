@@ -2,6 +2,11 @@
 
 All notable changes to the Echo Spot (1st gen) (`rook`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Dot (3rd gen)](CHANGELOG-donut.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md), [Echo Show 8 (1st gen)](CHANGELOG-crown.md) and [Echo Show 8 (2nd gen)](CHANGELOG-athena.md) have their own.
 
+## 2026.12.3 - 2026-12-21
+
+### Fixed
+- **The camera HAL no longer leaks memory each time the camera opens** ([#101](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/101)). Every time an app opens the camera, `cameraserver` requests a default capture template from MediaTek's camera HAL. The HAL allocates a 2.5 kB metadata block for the reply and never frees it, so `camerahalserver` grew on every camera open, such as each time the screensaver started with motion detection on. The same leak occurred when `cameraserver` queried the camera's static characteristics. The shim `camerahalserver` preloads now marks both metadata blocks as owned by their HIDL buffers so they are freed once the reply is sent.
+
 ## 2026.12.2 - 2026-12-18
 
 ### Added
