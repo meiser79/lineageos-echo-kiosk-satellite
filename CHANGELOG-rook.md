@@ -2,6 +2,11 @@
 
 All notable changes to the Echo Spot (1st gen) (`rook`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Dot (3rd gen)](CHANGELOG-donut.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md), [Echo Show 8 (1st gen)](CHANGELOG-crown.md) and [Echo Show 8 (2nd gen)](CHANGELOG-athena.md) have their own.
 
+## 2026.12.4 - 2026-12-22
+
+### Fixed
+- **The Spot starts with a cable in the 3.5 mm jack** ([#102](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/102)). With something plugged into the jack at power on, the Spot stayed on the boot logo until it was unplugged and restarted. The kernel's jack driver turned its interrupt on before it was ready to handle one. A plugged in cable raised that interrupt at once and it repeated forever, so the kernel never finished starting. The driver now finishes its setup first.
+
 ## 2026.12.3 - 2026-12-21
 
 ### Fixed
