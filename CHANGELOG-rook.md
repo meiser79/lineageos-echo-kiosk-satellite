@@ -2,6 +2,11 @@
 
 All notable changes to the Echo Spot (1st gen) (`rook`) image are documented here. The [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Dot (3rd gen)](CHANGELOG-donut.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md), [Echo Show 8 (1st gen)](CHANGELOG-crown.md) and [Echo Show 8 (2nd gen)](CHANGELOG-athena.md) have their own.
 
+## 2026.12.5 - 2026-12-24
+
+### Fixed
+- **The Spot never goes to sleep** ([kiosk-satellite#2108](https://github.com/jxlarrea/kiosk-satellite/issues/2108)). If Android put an Echo Show to sleep with its screen off, the microphones delivered no audio afterward until it restarted. The Spot loads the same microphone path. The image now holds a wake lock from boot, so Android can no longer put the Spot to sleep. The screen still turns off as before.
+
 ## 2026.12.4 - 2026-12-22
 
 ### Fixed
