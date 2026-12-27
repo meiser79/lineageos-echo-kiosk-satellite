@@ -45,8 +45,14 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/ota/release-key.pem:$(TARGET_COPY_OUT_SYSTEM)/etc/biscuit-ota/release-key.pem
 
 # In system/build.prop, where releasetools.py reads the release from.
+# ro.biscuit.ota has Kiosk Satellite use IBiscuitService's updates. A Dot that
+# sets ECHO_ROM_MANIFEST to true before it inherits this file leaves it out
+# and ships /system/etc/kiosk-satellite/rom.json instead, which names
+# BiscuitService's RomUpdateService (Kiosk Satellite's custom ROM contract).
+ifneq ($(ECHO_ROM_MANIFEST),true)
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.biscuit.ota=1
+endif
 ifneq ($(BISCUIT_RELEASE),)
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.biscuit.release=$(BISCUIT_RELEASE)

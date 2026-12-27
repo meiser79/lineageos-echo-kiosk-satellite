@@ -7,6 +7,7 @@
 </h1>
 
 <p align="center">
+<a href="https://github.com/meiser79/lineageos-echo-kiosk-satellite/releases?q=cheesecake"><img src="https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmeiser79%2Flineageos-echo-kiosk-satellite%2Fmain%2FCHANGELOG-cheesecake.md&search=%23%23%20%28%5Cd%7B4%7D%5C.%5Cd%2B%5C.%5Cd%2B%29%20-&replace=%241&label=Cheesecake&style=for-the-badge&cacheSeconds=3600&color=18bcf2" alt="Echo Dot with Clock (5th gen) release"></a>
 <a href="https://github.com/meiser79/lineageos-echo-kiosk-satellite/releases?q=rook"><img src="https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmeiser79%2Flineageos-echo-kiosk-satellite%2Fmain%2FCHANGELOG-rook.md&search=%23%23%20%28%5Cd%7B4%7D%5C.%5Cd%2B%5C.%5Cd%2B%29%20-&replace=%241&label=Rook&style=for-the-badge&cacheSeconds=3600&color=18bcf2" alt="Echo Spot (1st gen) release"></a>
 </p>
 
@@ -23,32 +24,35 @@
 </a>
 </p>
 
-LineageOS 18.1 (Android 11) for the Amazon Echo Spot (1st gen), tuned to run [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) for Home Assistant. The Spot runs the full Kiosk Satellite experience on its round screen. The image is built from [R0rt1z2](https://github.com/R0rt1z2)'s LineageOS 18.1 port in [amazon-oss](https://github.com/amazon-oss), with the Kiosk Satellite Edition layer of [jxlarrea/lineageos-echo-kiosk-satellite](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite) on top. It describes itself to Kiosk Satellite as a [custom ROM](https://kiosksatellite.com/docs/custom-roms/).
+LineageOS 18.1 (Android 11) images for the Amazon Echo Dot with Clock (5th gen) and the Amazon Echo Spot (1st gen), tuned to run [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) for Home Assistant. The Dot runs it without a screen, as a voice satellite, intercom and speaker, and shows the time on its clock display. The Spot runs the full Kiosk Satellite experience on its round screen. Both describe themselves to Kiosk Satellite as a [custom ROM](https://kiosksatellite.com/docs/custom-roms/).
+
+The images build on the Kiosk Satellite Edition layer of [jxlarrea/lineageos-echo-kiosk-satellite](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite). The Dot's uses the device tree of the Echo Dot (5th gen) from there. The Spot's uses [R0rt1z2](https://github.com/R0rt1z2)'s LineageOS 18.1 port in [amazon-oss](https://github.com/amazon-oss).
 
 <div align="center">
 
 | Device | Codename | Model |
 | --- | --- | --- |
+| [Echo Dot with Clock (5th gen)](docs/echo-dot-with-clock.md) | `cheesecake` | C4E8S3 |
 | [Echo Spot (1st gen)](docs/echo-spot.md) | `rook` | VN94DQ |
 
 </div>
 
-The image leaves out what Kiosk Satellite never uses on the Spot, installs Kiosk Satellite on its first boot with every permission it needs and installs new releases of the image from this repository. [The guide](docs/echo-spot.md) lists everything the image does. The other Echos have their images in [jxlarrea/lineageos-echo-kiosk-satellite](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite).
+Each image leaves out what Kiosk Satellite never uses on that device, installs Kiosk Satellite on its first boot with every permission it needs and installs new releases of the image from this repository. The device's guide, linked in the table, lists everything its image does. The other Echos have their images in [jxlarrea/lineageos-echo-kiosk-satellite](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite).
 
 ## Installing
 
-1. **Unlock the Spot and install TWRP.** See [Unlocking](docs/unlocking.md#echo-spot-1st-gen). [Getting into TWRP](docs/twrp.md) covers starting TWRP and checking its version.
-2. **Install the image** with the steps in [the guide](docs/echo-spot.md).
+1. **Unlock the device and install TWRP.** See Unlocking for the [Echo Dot with Clock (5th gen)](docs/unlocking.md#echo-dot-with-clock-5th-gen) or the [Echo Spot (1st gen)](docs/unlocking.md#echo-spot-1st-gen). [Getting into TWRP](docs/twrp.md) covers starting TWRP and checking its version. The Dot with Clock follows the steps of the [Echo Dot (5th gen)](docs/twrp.md#echo-dot-5th-gen) there.
+2. **Install the image** with the steps in the guide for the [Echo Dot with Clock (5th gen)](docs/echo-dot-with-clock.md#installing) or the [Echo Spot (1st gen)](docs/echo-spot.md).
 
-The image comes from the [releases](https://github.com/meiser79/lineageos-echo-kiosk-satellite/releases?q=rook), titled **Echo Spot (1st gen)** with the version and tagged with the codename, such as `rook-2026.12.6`.
+The images come from the [releases](https://github.com/meiser79/lineageos-echo-kiosk-satellite/releases). Each release is for one device, with the device and version in its title and the codename in its tag, such as **Echo Spot (1st gen) 2026.12.6** tagged `rook-2026.12.6`. Releases for the Echo Dot with Clock (5th gen) have tags that start with `cheesecake-`.
 
 ## Updating
 
-Once the Spot runs the image, it installs new releases over the air. Home Assistant shows a new release on the Spot's **Firmware** update entity. Kiosk Satellite shows it in its remote admin. [The guide](docs/echo-spot.md) covers the details. A Spot on a network without Internet access can [update from your own server](docs/offline-updates.md).
+Once a device runs its image, it installs new releases over the air. Home Assistant shows a new release on the device's **Firmware** update entity. Kiosk Satellite shows it in its remote admin. The device's guide covers the details. A device on a network without Internet access can [update from your own server](docs/offline-updates.md).
 
 ## Building
 
-See [Building](docs/building.md). `make rook` builds the image in Docker.
+See [Building](docs/building.md). `make cheesecake` builds the image for the Echo Dot with Clock (5th gen) and `make rook` the one for the Echo Spot (1st gen), both in Docker.
 
 ## Thank you for your support
 
@@ -65,6 +69,8 @@ Thank you to everyone who supports my work through [Ko-fi](https://ko-fi.com/mei
 - [meiser79](https://github.com/meiser79), who brought the Echo Dot up on LineageOS 18.1 first. [Their port](https://github.com/meiser79/android_device_amazon_biscuit) guided the Echo Dot image.
 - xyz and k4y0z for amonet and its first Echo Dot port. k4y0z also made `fastbrick` with R0rt1z2.
 - [bboe](https://github.com/bboe) for [firebreak](https://github.com/bboe/firebreak).
+- [Gamer92000](https://github.com/Gamer92000), who extended firebreak in [gamer-firebreak](https://github.com/Gamer92000/gamer-firebreak) to unlock the Echo Dot (5th gen) and the Echo Dot with Clock (5th gen).
+- [graetzu](https://github.com/graetzu), whose [techo5-cheesecake](https://github.com/graetzu/techo5-cheesecake) the clock display's pixel layout and font follow.
 
 [Credits](docs/credits.md) records what each one's work brought to this repository.
 

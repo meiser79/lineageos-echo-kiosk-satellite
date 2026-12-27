@@ -149,5 +149,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
     $(LOCAL_PATH)/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
 
-# Proprietary MT7663 firmware blobs (blobs/cannoli, scripts/extract-cannoli-blobs.sh)
-$(call inherit-product, vendor/amazon/cannoli/cannoli-vendor.mk)
+# Proprietary MT7663 firmware blobs (blobs/cannoli, scripts/extract-cannoli-blobs.sh).
+# The Echo Dot with Clock (5th gen) builds from this tree and takes its own
+# (blobs/cheesecake): its product makefile sets CANNOLI_BLOBS first.
+CANNOLI_BLOBS ?= cannoli
+$(call inherit-product, vendor/amazon/$(CANNOLI_BLOBS)/$(CANNOLI_BLOBS)-vendor.mk)

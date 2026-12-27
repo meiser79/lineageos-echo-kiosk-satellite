@@ -5,7 +5,7 @@ A LineageOS 18.1 (Android 11) image for the 5th generation Echo Dot (`cannoli`),
 It is [jxlarrea](https://github.com/jxlarrea)'s own port, with its own device tree and a kernel built from Amazon's Fire OS 6.5.7.5 source release (Linux 5.4.86).
 
 > [!CAUTION]
-> The image is only for the Echo Dot (5th gen) without a clock display, model C2N6L4, codename `cannoli`. Check the model number on the bottom of the Dot before you open it.
+> The image is only for the Echo Dot (5th gen) without a clock display, model C2N6L4, codename `cannoli`. Check the model number on the bottom of the Dot before you open it. The Echo Dot with Clock (5th gen), model C4E8S3, has [its own image](echo-dot-with-clock.md).
 
 ## What the image does
 

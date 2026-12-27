@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+    The clock display for Kiosk Satellite, in front of cheesecake-clockd. It
+    runs inside system_server, as BiscuitService does. ClockDisplayService
+    checks who calls.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="me.jxl.cheesecake.clock"
+    android:sharedUserId="android.uid.system">
+
+    <application
+        android:label="Clock Display"
+        android:process="system">
+        <service
+            android:name=".ClockDisplayService"
+            android:exported="true" />
+    </application>
+</manifest>

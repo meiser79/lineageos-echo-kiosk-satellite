@@ -62,6 +62,8 @@ final class SystemUpdate {
     private static final String TAG = "BiscuitUpdate";
 
     static final String CHANGED = "com.amazon.biscuit.service.SYSTEM_UPDATE_CHANGED";
+    // The same for RomUpdateService, Kiosk Satellite's custom ROM contract.
+    static final String ROM_CHANGED = "me.jxl.kiosk_satellite.rom.SYSTEM_UPDATE_CHANGED";
     static final String CHECK = "com.amazon.biscuit.service.SYSTEM_UPDATE_CHECK";
     static final String INSTALL = "com.amazon.biscuit.service.SYSTEM_UPDATE_INSTALL";
 
@@ -70,6 +72,10 @@ final class SystemUpdate {
     // Another releases list in GitHub's format, to test an update before it
     // is published. The release signature is checked all the same.
     private static final String RELEASES_PROPERTY = "persist.biscuit.ota.releases";
+    // The releases list Kiosk Satellite sets through RomUpdateService. It goes
+    // before RELEASES_PROPERTY, which an image can set as its default, so
+    // clearing it returns to that default.
+    private static final String CUSTOM_PROPERTY = "persist.biscuit.ota.custom_url";
     private static final File KEY = new File("/system/etc/biscuit-ota/release-key.pem");
     private static final File SCRIPT = new File("/system/etc/biscuit-ota/twrp-update.sh");
     // Where the release is downloaded to and TWRP (or cannoli's RAM flasher)
@@ -377,13 +383,42 @@ final class SystemUpdate {
     // The state is already set, so a broadcast that fails only costs the
     // listeners a nudge. It must never leave the updater stuck.
     private void changed() {
-        Intent intent = new Intent(CHANGED);
-        intent.addFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY);
-        try {
-            mContext.sendBroadcastAsUser(intent, UserHandle.ALL);
-        } catch (RuntimeException e) {
-            Log.w(TAG, "status broadcast failed", e);
+        for (String action : new String[] {CHANGED, ROM_CHANGED}) {
+            Intent intent = new Intent(action);
+            intent.addFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY);
+            try {
+                mContext.sendBroadcastAsUser(intent, UserHandle.ALL);
+            } catch (RuntimeException e) {
+                Log.w(TAG, "status broadcast failed", e);
+            }
         }
+    }
+
+    /** How often an install reboots: once for one slot, or once for each of two. */
+    String rebootMode() {
+        return SINGLE_SLOT ? "single" : "dual";
+    }
+
+    /** The releases list set with setCustomUrl, or "" for the image's own. */
+    String customUrl() {
+        return SystemProperties.get(CUSTOM_PROPERTY, "");
+    }
+
+    /**
+     * Takes releases from another GitHub releases list, or "" to go back to
+     * the image's own. The next check reads it.
+     */
+    boolean setCustomUrl(String url) {
+        if (!url.isEmpty() && !url.startsWith("https://") && !url.startsWith("http://")) return false;
+        if (url.length() > 91) return false;
+        try {
+            SystemProperties.set(CUSTOM_PROPERTY, url);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "could not set " + CUSTOM_PROPERTY, e);
+            return false;
+        }
+        changed();
+        return true;
     }
 
     private void fetchReleases() throws IOException, JSONException {
@@ -391,7 +426,8 @@ final class SystemUpdate {
         // offers none.
         if (!SCRIPT.exists()) return;
         int[] current = parseVersion(mCurrent);
-        String source = SystemProperties.get(RELEASES_PROPERTY, "");
+        String source = SystemProperties.get(CUSTOM_PROPERTY, "");
+        if (source.isEmpty()) source = SystemProperties.get(RELEASES_PROPERTY, "");
         if (source.isEmpty()) source = RELEASES;
         JSONArray releases = new JSONArray(new String(get(source, 4 * 1024 * 1024), "UTF-8"));
         int[] newest = null;

@@ -12,11 +12,11 @@ Kiosk Satellite updates itself on its own. Its [custom repository](https://githu
 | `lineageos-echo-kiosk-satellite-<release>-<codename>.zip` | The release for each device you have, under the name GitHub gives it. |
 | `lineageos-echo-kiosk-satellite-<release>-<codename>.zip.sig` | The release signature for each zip. A release without it does not install. |
 
-The codenames are `radar` for the Echo (2nd gen), `biscuit` for the Echo Dot (2nd gen), `donut` for the Echo Dot (3rd gen), `cannoli` for the Echo Dot (5th gen), `checkers` for the Echo Show 5 (1st gen), `cronos` for the Echo Show 5 (2nd gen), `crown` for the Echo Show 8 (1st gen), `athena` for the Echo Show 8 (2nd gen) and `rook` for the Echo Spot (1st gen).
+The codenames are `radar` for the Echo (2nd gen), `biscuit` for the Echo Dot (2nd gen), `donut` for the Echo Dot (3rd gen), `cannoli` for the Echo Dot (5th gen), `cheesecake` for the Echo Dot with Clock (5th gen), `checkers` for the Echo Show 5 (1st gen), `cronos` for the Echo Show 5 (2nd gen), `crown` for the Echo Show 8 (1st gen), `athena` for the Echo Show 8 (2nd gen) and `rook` for the Echo Spot (1st gen).
 
 ## Mirror the newest releases
 
-Run this on a computer with Internet access, inside the folder your web server publishes. Set `BASE` to the folder's address as the Echos reach it and `DEVICES` to the codenames you have. For the Echo Spot (1st gen), set `REPO` to `meiser79/lineageos-echo-kiosk-satellite`, which has its releases. If you also have other Echos, give each repository a folder of its own:
+Run this on a computer with Internet access, inside the folder your web server publishes. Set `BASE` to the folder's address as the Echos reach it and `DEVICES` to the codenames you have. For the Echo Spot (1st gen) and the Echo Dot with Clock (5th gen), set `REPO` to `meiser79/lineageos-echo-kiosk-satellite`, which has their releases. If you also have other Echos, give each repository a folder of its own:
 
 ```sh
 BASE=http://nas.local/echo
@@ -45,7 +45,15 @@ adb shell echo_service update check
 adb shell echo_service update status
 ```
 
-On the Spot, **ROM update feed URL** in Kiosk Satellite's **Settings > Device > Updates** sets the same property, so you can enter the address there instead. The address can have up to 91 characters.
+On the Echo Dot with Clock (5th gen):
+
+```sh
+adb shell setprop persist.biscuit.ota.custom_url http://nas.local/echo/echo-releases.json
+adb shell biscuit_service update check
+adb shell biscuit_service update status
+```
+
+On these two, **ROM update feed URL** in Kiosk Satellite's **Settings > Device > Updates** sets the same property, so you can enter the address there instead. The address can have up to 91 characters.
 
 On an Echo Show:
 
@@ -55,7 +63,7 @@ adb shell echo_service update check
 adb shell echo_service update status
 ```
 
-On the Echo and the Echo Dots:
+On the Echo and the other Echo Dots:
 
 ```sh
 adb shell setprop persist.biscuit.ota.releases http://nas.local/echo/echo-releases.json
@@ -69,7 +77,7 @@ adb shell biscuit_service update status
 adb shell setprop persist.echo.ota.custom_url ""
 ```
 
-On the Echo Spot, leave `persist.echo.ota.releases` alone. Its image sets it to the repository that has its releases. Setting it to nothing makes the Spot look in the upstream repository, which has none for it.
+On the Echo Spot and the Echo Dot with Clock, leave `persist.echo.ota.releases` and `persist.biscuit.ota.releases` alone. Their images set them to the repository that has their releases. Setting them to nothing makes the device look in the upstream repository, which has none for it.
 
 ## How it works
 

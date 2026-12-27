@@ -1,0 +1,29 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Shows the time on the 5x21 LED clock display.
+cc_binary {
+    name: "cheesecake-clockd",
+    srcs: ["cheesecake-clockd.cpp"],
+    cflags: ["-Wall", "-Werror"],
+    shared_libs: [
+        "libcutils",
+        "liblog",
+    ],
+    init_rc: ["cheesecake-clockd.rc"],
+}
+
+// Takes the Timer and Alarm marks and text from Kiosk Satellite over Binder
+// and hands them to cheesecake-clockd (service/).
+android_app {
+    name: "CheesecakeClockService",
+    srcs: [
+        "service/src/**/*.java",
+        "service/src/**/*.aidl",
+    ],
+    manifest: "service/AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+}

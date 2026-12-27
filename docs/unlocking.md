@@ -113,6 +113,32 @@ Follow each prompt it prints. The unlock installs TWRP 3.7.0_9-0 in slot B, writ
 </details>
 
 <details>
+<summary><h2 id="echo-dot-with-clock-5th-gen">Echo Dot with Clock (5th gen)</h2></summary>
+
+Use [Gamer92000](https://github.com/Gamer92000)'s [gamer-firebreak](https://github.com/Gamer92000/gamer-firebreak) fork to unlock the Echo Dot with Clock (5th gen). Its `cheesecake` route is the Echo Dot (5th gen)'s route over this Dot's own images: it roots Fire OS in slot A and installs headless TWRP 3.7.0_9-0 into slot B (`boot_b` and `uboot_b`), which is what the image needs. Follow its [Echo Dot with Clock guide](https://github.com/Gamer92000/gamer-firebreak/blob/main/docs/cheesecake.md) to wire the USB test pads and set up the host USB permissions (`contrib/73-cheesecake.rules` on Linux or the Windows USB drivers in its [README](https://github.com/Gamer92000/gamer-firebreak#windows)). `gamer-firebreak` is not on PyPI, so run it from a git checkout with [uv](https://docs.astral.sh/uv/).
+
+> [!CAUTION]
+> The route and the image are only for the Echo Dot with Clock (5th gen), model C4E8S3, codename `cheesecake`, which Fire OS and firebreak call `AEOCZ`. Check the model number on the bottom of the Dot before you open it.
+
+> [!WARNING]
+> Like the Echo Dot (5th gen), the Echo Dot with Clock has no USB port on the outside. You have to open it and solder a USB data cable to the test pads behind the base's rubber foot, where the Echo Dot (5th gen) has them. Leave the cable connected after the unlock so you can reach TWRP and adb over USB.
+
+> [!IMPORTANT]
+> Do not set up the Dot in the Alexa app before you unlock it. If it gets on Wi-Fi, Fire OS can update to a build the unlock does not support.
+
+```sh
+git clone https://github.com/Gamer92000/gamer-firebreak
+cd gamer-firebreak
+uv sync
+uv run firebreak unlock --device cheesecake --check
+uv run firebreak unlock --device cheesecake
+```
+
+The first command checks the connection and writes nothing. Follow each prompt the second prints. Keep the backups it makes of the factory partitions. Once it finishes, unplug the Dot's power, hold the **+** button and plug the power back in to start TWRP in slot B. The image only writes `system_a` and `boot_a` and never writes `uboot_a`, slot B (`boot_b` or `uboot_b`) or the preloader.
+
+</details>
+
+<details>
 <summary><h2 id="echo-2nd-gen">Echo (2nd gen)</h2></summary>
 
 Use [R0rt1z2](https://github.com/R0rt1z2)'s amonet package for the Echo (2nd gen). R0rt1z2's [XDA thread](https://xdaforums.com/t/unlock-root-twrp-unbrick-amazon-echo-2nd-gen-2017-radar.4801290/) has the package, the requirements and every step. It installs TWRP 3.7.0_9-0, which is what the image needs.

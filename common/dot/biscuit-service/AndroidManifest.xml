@@ -18,6 +18,7 @@
     <protected-broadcast android:name="com.amazon.biscuit.service.MICROPHONE_MUTE_CHANGED" />
     <protected-broadcast android:name="com.amazon.biscuit.service.VOLUME_BUTTON" />
     <protected-broadcast android:name="com.amazon.biscuit.service.SYSTEM_UPDATE_CHANGED" />
+    <protected-broadcast android:name="me.jxl.kiosk_satellite.rom.SYSTEM_UPDATE_CHANGED" />
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
@@ -82,6 +83,16 @@
                 <action android:name="com.amazon.biscuit.service.MICROPHONE_MUTE_ON" />
                 <action android:name="com.amazon.biscuit.service.MICROPHONE_MUTE_OFF" />
                 <action android:name="com.amazon.biscuit.service.MICROPHONE_MUTE_TOGGLE" />
+            </intent-filter>
+        </service>
+
+        <!-- The same system updates through Kiosk Satellite's custom ROM
+             contract, for an image whose rom.json names it. -->
+        <service
+            android:name=".RomUpdateService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="me.jxl.kiosk.rom.IRomUpdateService" />
             </intent-filter>
         </service>
     </application>

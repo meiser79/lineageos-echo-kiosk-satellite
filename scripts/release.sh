@@ -31,8 +31,8 @@ OUT="$TREE/out/target/product/$DEVICE"
 die() { echo "ERROR: $*" >&2; exit 1; }
 
 case "$DEVICE" in
-  athena|biscuit|cannoli|checkers|cronos|crown|donut|radar|rook) ;;
-  *) die "set DEVICE to athena, biscuit, cannoli, checkers, cronos, crown, donut, radar or rook" ;;
+  athena|biscuit|cannoli|cheesecake|checkers|cronos|crown|donut|radar|rook) ;;
+  *) die "set DEVICE to athena, biscuit, cannoli, cheesecake, checkers, cronos, crown, donut, radar or rook" ;;
 esac
 for tool in gh git openssl sha256sum unzip; do
   command -v "$tool" >/dev/null || die "$tool is not installed"
@@ -50,7 +50,7 @@ notes() {
   local file="$1" release="$2" sha256="$3" build="$4"
   local updater noun guide headline requirements
   case "$DEVICE" in
-    biscuit|cannoli|donut) updater=BiscuitService noun=Dot ;;
+    biscuit|cannoli|cheesecake|donut) updater=BiscuitService noun=Dot ;;
     radar) updater=BiscuitService noun=Echo ;;
     rook) updater=EchoService noun=Spot ;;
     *) updater=EchoService noun=Show ;;
@@ -59,6 +59,7 @@ notes() {
     athena) guide=echo-show-8-2nd-gen.md ;;
     biscuit) guide=echo-dot.md ;;
     cannoli) guide=echo-dot-5th-gen.md ;;
+    cheesecake) guide=echo-dot-with-clock.md ;;
     checkers) guide=echo-show-5-1st-gen.md ;;
     cronos) guide=echo-show-5.md ;;
     crown) guide=echo-show-8.md ;;

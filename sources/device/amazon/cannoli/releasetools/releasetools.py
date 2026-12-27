@@ -23,6 +23,12 @@ import common
 
 _RELEASE_PROP = "META-INF/com/amazon/biscuit/release.prop"
 
+
+def _device(info):
+    # cannoli, or cheesecake for the Echo Dot with Clock (5th gen), which
+    # builds from this tree: the package is for the device it was built for.
+    return info.info_dict["build.prop"].GetProp("ro.build.product") or "cannoli"
+
 _UPDATE_BINARY_SH = """#!/sbin/sh
 #
 # SPDX-FileCopyrightText: 2026 The LineageOS Project
@@ -52,7 +58,7 @@ abort() {
 }
 
 device=$(getprop ro.product.device 2>/dev/null)
-[ "$device" = "cannoli" ] || abort "This package is for cannoli, not ${device:-unknown}."
+[ "$device" = "@DEVICE@" ] || abort "This package is for @DEVICE@, not ${device:-unknown}."
 
 twrp=$(getprop ro.twrp.version 2>/dev/null)
 [ "$twrp" = "3.7.0_9-0" ] || abort "TWRP 3.7.0_9-0 is required (found ${twrp:-unknown})."
@@ -73,7 +79,7 @@ rm -f "$HELPER" "$RC_FILE"
 unzip -p "$ZIP" install/bin/cannoli-ubi >"$HELPER" && chmod 0755 "$HELPER" ||
     abort "Could not extract install/bin/cannoli-ubi from package."
 
-ui_print "Installing LineageOS 18.1 Kiosk Satellite Edition on cannoli..."
+ui_print "Installing LineageOS 18.1 Kiosk Satellite Edition on @DEVICE@..."
 ( "$HELPER" flash-zip "$ZIP" 2>&1; echo $? >"$RC_FILE" ) | while IFS= read -r line; do
     ui_print "  $line"
 done
@@ -125,8 +131,8 @@ def FullOTA_Assertions(info):
     for index, line in enumerate(info.script.script):
         if line.startswith('assert(getprop("ro.product.device")'):
             info.script.script[index] = (
-                'assert(getprop("ro.product.device") == "cannoli" || '
-                'abort("This package is for cannoli (Echo Dot 5th gen) only."););'
+                'assert(getprop("ro.product.device") == "%s" || '
+                'abort("This package is for %s only."););' % (_device(info), _device(info))
             )
             return
 
@@ -147,7 +153,7 @@ def FullOTA_InstallEnd(info):
 
     ub_tmp = common.MakeTempFile(prefix="cannoli-update-binary-", suffix=".sh")
     with open(ub_tmp, "wb") as handle:
-        handle.write(_UPDATE_BINARY_SH.encode("utf-8"))
+        handle.write(_UPDATE_BINARY_SH.replace("@DEVICE@", _device(info)).encode("utf-8"))
     os.chmod(ub_tmp, 0o755)
     common.OPTIONS.updater_binary = ub_tmp
 
@@ -156,7 +162,7 @@ def FullOTA_InstallEnd(info):
         common.ZipWriteStr(
             info.output_zip,
             _RELEASE_PROP,
-            "ro.product.device=cannoli\nro.biscuit.release=%s\n" % release,
+            "ro.product.device=%s\nro.biscuit.release=%s\n" % (_device(info), release),
         )
 
 

@@ -8,7 +8,9 @@
 #
 
 CANNOLI_MKFIT := device/amazon/cannoli/mkfit.py
-CANNOLI_STOCK_BOOT := vendor/amazon/cannoli/stock-boot.img
+# The device's own stock boot image: the Echo Dot with Clock (5th gen) builds
+# from this tree with its own three board device trees.
+CANNOLI_STOCK_BOOT := vendor/amazon/$(TARGET_DEVICE)/stock-boot.img
 CANNOLI_EMPTY_RAMDISK := device/amazon/cannoli/prebuilt/empty-ramdisk.gz
 
 $(INSTALLED_BOOTIMAGE_TARGET): $(PRODUCT_OUT)/kernel $(CANNOLI_STOCK_BOOT) $(CANNOLI_EMPTY_RAMDISK) $(CANNOLI_MKFIT)

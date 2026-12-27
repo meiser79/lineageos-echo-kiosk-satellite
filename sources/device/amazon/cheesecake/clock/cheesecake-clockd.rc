@@ -1,0 +1,14 @@
+#
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The clock display daemon. It writes the LED drivers' frame and brightness
+# files under /sys/class/leds, which only root may write, as biscuit-ledd does
+# for the light ring. Its socket is for the system only, as biscuit-ledd's:
+# ClockDisplayService in system_server uses it and checks which app calls.
+service cheesecake-clockd /system/bin/cheesecake-clockd
+    class main
+    user root
+    group system
+    socket cheesecake-clockd stream 0660 system system

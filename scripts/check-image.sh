@@ -14,8 +14,8 @@ DEVICE="${DEVICE:-}"
 OUT="$TREE/out/target/product/$DEVICE"
 
 case "$DEVICE" in
-  biscuit|donut|radar|cannoli|crown|cronos|checkers|athena|rook) ;;
-  *) echo "ERROR: set DEVICE to biscuit, donut, radar, cannoli, crown, cronos, checkers, athena or rook" >&2; exit 2 ;;
+  biscuit|donut|radar|cannoli|cheesecake|crown|cronos|checkers|athena|rook) ;;
+  *) echo "ERROR: set DEVICE to biscuit, donut, radar, cannoli, cheesecake, crown, cronos, checkers, athena or rook" >&2; exit 2 ;;
 esac
 
 TARGET_FILES="${1:-$(ls "$OUT"/obj/PACKAGING/target_files_intermediates/lineage_"$DEVICE"-target_files-*.zip 2>/dev/null | head -n 1)}"
@@ -116,12 +116,33 @@ SHOW_PARTS=(
   "etc/echo-ota/"
 )
 
-if [[ "$DEVICE" == biscuit || "$DEVICE" == donut || "$DEVICE" == radar || "$DEVICE" == cannoli ]]; then
+if [[ "$DEVICE" == biscuit || "$DEVICE" == donut || "$DEVICE" == radar || "$DEVICE" == cannoli || "$DEVICE" == cheesecake ]]; then
   must_have "${DOT_PARTS[@]}"
   must_not_have "${SHOW_PARTS[@]}"
   RELEASE_PROP_NAME=ro.biscuit.release
   RELEASE_PROP_FILE=META-INF/com/amazon/biscuit/release.prop
-  [[ "$(prop ro.biscuit.ota)" == 1 ]] || fail "ro.biscuit.ota is not 1"
+  if [[ "$DEVICE" == cheesecake ]]; then
+    # Kiosk Satellite's custom ROM contract: rom.json names BiscuitService's
+    # RomUpdateService, and ro.biscuit.ota, which would win over it, is out.
+    [[ -z "$(prop ro.biscuit.ota)" ]] || fail "ro.biscuit.ota is set, which hides rom.json's updater"
+    must_have "etc/kiosk-satellite/rom\.json$"
+    rom_json="$(unzip -p "$TARGET_FILES" SYSTEM/etc/kiosk-satellite/rom.json 2>/dev/null || true)"
+    python3 -I -c '
+import json, sys
+rom = json.loads(sys.stdin.read())
+assert rom["schemaVersion"] == 1
+assert rom["rom"]["repository"] == "https://github.com/meiser79/lineageos-echo-kiosk-satellite"
+assert rom["rom"]["versionProperty"] == "ro.biscuit.release"
+assert rom["ota"]["package"] == "com.amazon.biscuit.service"
+assert rom["ota"]["descriptor"] == "me.jxl.kiosk.rom.IRomUpdateService"
+' <<<"$rom_json" 2>/dev/null || fail "rom.json is not the Echo Dot with Clock's custom ROM manifest"
+    # Kiosk Satellite still finds the buttons through these.
+    [[ "$(default_prop ro.biscuit.action_broadcast)" == 1 ]] || fail "ro.biscuit.action_broadcast is not 1"
+    [[ "$(default_prop ro.biscuit.volume_claim)" == 1 ]] || fail "ro.biscuit.volume_claim is not 1"
+  else
+    [[ "$(prop ro.biscuit.ota)" == 1 ]] || fail "ro.biscuit.ota is not 1"
+    must_not_have "etc/kiosk-satellite/rom\.json$"
+  fi
   grep -q '^ro\.echo\.' <<<"$BUILD_PROP" && fail "build.prop has ro.echo properties, which are the Echo Shows'"
   grep -q '^ro\.echo\.' <<<"$DEFAULT_PROP" && fail "default.prop has ro.echo properties, which are the Echo Shows'"
   # A speaker without a screen ships none of these.
@@ -208,8 +229,8 @@ case "$DEVICE" in
   athena) must_have "${ATHENA_PARTS[@]}"; must_not_have "${AMZNAEC_PARTS[@]}" ;;
   biscuit|radar) must_not_have "${ATHENA_PARTS[@]}" ;;
   # The Echo Dot (3rd gen) has the MT7668's Bluetooth module too.
-  donut|cannoli) for part in "${ATHENA_PARTS[@]}"; do
-      [[ "$part" == *btmtksdio* || ( "$DEVICE" == cannoli && "$part" == *wlan_mt76x3_sdio* ) ]] || must_not_have "$part"
+  donut|cannoli|cheesecake) for part in "${ATHENA_PARTS[@]}"; do
+      [[ "$part" == *btmtksdio* || ( "$DEVICE" != donut && "$part" == *wlan_mt76x3_sdio* ) ]] || must_not_have "$part"
     done ;;
   *) must_have "${AMZNAEC_PARTS[@]}"; must_not_have "${ATHENA_PARTS[@]}" ;;
 esac
@@ -355,7 +376,7 @@ case "$DEVICE" in
         fail "media/bootanimation.zip is the Echo Shows'"
     done
     ;;
-  cannoli)
+  cannoli|cheesecake)
     # Slot B holds the headless TWRP installed during unlock. The UBI OTA zip
     # writes system_a and boot_a through cannoli-ubi and never touches recovery
     # or slot B.
@@ -393,6 +414,27 @@ case "$DEVICE" in
          "$(sha256sum <"$REPO_ROOT/common/media/bootanimation-$height.zip")" ]] ||
         fail "media/bootanimation.zip is the Echo Shows'"
     done
+    # The boot image wraps the kernel in the device's own stock FIT, whose
+    # board device trees are the device's. The Echo Dot with Clock (5th gen)
+    # builds from the Echo Dot (5th gen)'s tree and adds the clock daemon.
+    # grep -c reads all of it: grep -q would stop unzip early, which
+    # pipefail counts as a failure.
+    [[ "$(unzip -p "$OTA" boot.img | grep -ac "FIT BootImage for ${DEVICE^}")" != 0 ]] ||
+      fail "boot.img is not the ${DEVICE^} FIT"
+    if [[ "$DEVICE" == cheesecake ]]; then
+      must_have "bin/cheesecake-clockd$" "etc/init/cheesecake-clockd\.rc$" \
+        "app/CheesecakeClockService/CheesecakeClockService\.apk$"
+      # Only ClockDisplayService may open the daemon's socket.
+      unzip -p "$TARGET_FILES" SYSTEM/etc/init/cheesecake-clockd.rc |
+        grep -q 'socket cheesecake-clockd stream 0660 system system$' ||
+        fail "cheesecake-clockd's socket is not for the system only"
+      expect default_prop persist.biscuit.ota.releases https://api.github.com/repos/meiser79/lineageos-echo-kiosk-satellite/releases
+      [[ "$(unzip -p "$TARGET_FILES" SYSTEM/vendor/firmware/regulatory.db | sha256sum | awk '{print $1}')" == \
+         6dc28f6c8dec8133c4a3d9d10715d921121cd9d627d93d5b1b10f127de2d9e47 ]] ||
+        fail "vendor/firmware/regulatory.db is not the Echo Dot with Clock (5th gen)'s"
+    else
+      must_not_have "bin/cheesecake-clockd$" "app/CheesecakeClockService/"
+    fi
     ;;
 esac
 

@@ -102,7 +102,7 @@ TWRP is in a partition of its own, outside both slots. The image never writes it
 
 ## Echo Dot (5th gen)
 
-The image installs from TWRP 3.7.0_9-0 in slot B, the recovery that `gamer-firebreak` installs during unlock.
+The image installs from TWRP 3.7.0_9-0 in slot B, the recovery that `gamer-firebreak` installs during unlock. Everything in this section applies to the Echo Dot with Clock (5th gen) too, whose TWRP `gamer-firebreak` installs the same way.
 
 ### Starting TWRP
 
