@@ -13,6 +13,7 @@ To move a Spot from R0rt1z2's own image, see [Moving from R0rt1z2's image](#movi
 - **Android's usual button.** Press it briefly to turn the screen on or off. Hold it to open the power menu. See [The button](#the-button).
 - **Bluetooth both ways.** Phones can play to the Spot as a Bluetooth speaker. The Spot's audio can also go to Bluetooth headphones and speakers. See [Bluetooth](#bluetooth).
 - **System updates.** EchoService finds, downloads and installs new releases of this image. Kiosk Satellite shows them in its remote admin and as a **Firmware** update in Home Assistant.
+- **A custom ROM for Kiosk Satellite.** The image tells Kiosk Satellite its name, version, updater and microphone gain through Kiosk Satellite's [custom ROM](https://kiosksatellite.com/docs/custom-roms/) manifest. See [How Kiosk Satellite knows the Spot](#how-kiosk-satellite-knows-the-spot).
 - **Steady Wi-Fi.** Android keeps the access point it joined instead of moving between mesh nodes or scanning while connected. It picks one by signal strength, preferring 5 GHz. The image also connects to a network in WPA2/WPA3 transition mode with WPA2, including one that also offers WPA2 with SHA256. `echo_service wifi connect` joins a WPA3-only network with WPA3.
 
 ## Before you start
@@ -180,13 +181,15 @@ adb shell echo_service mic 0
 
 The audio stays raw, only the microphone changes. The switch applies within a second without a restart and stays across restarts and updates. `echo_service mic` shows which microphone Kiosk Satellite hears. `echo_mic_test` always shows the microphones in their own order.
 
-### What Kiosk Satellite does not know about the Spot
+### How Kiosk Satellite knows the Spot
 
-Kiosk Satellite tells the Echo images apart by their updater and gives each Echo some settings of its own. The Spot has the Echo Shows' updater, so it gets what every Echo Show gets, but Kiosk Satellite has no entries for the Spot itself yet:
+The image describes itself to Kiosk Satellite as a [custom ROM](https://kiosksatellite.com/docs/custom-roms/), with `/system/etc/kiosk-satellite/rom.json` (`device/rook/rom.json` in this repository):
 
-- **No microphone base gain.** Kiosk Satellite adds a base gain under **Microphone gain** on each Echo, so that 0 dB is the device's right level: 20 dB on the Echo Show 5, whose microphone path the Spot shares. On the Spot it adds none, so the Spot hears about 20 dB quieter than an Echo Show 5. Set **Microphone gain** to 20 dB in Kiosk Satellite's audio settings.
-- **Now Playing starts in the Horizontal layout,** which a fresh install on an Echo Show gets for the Shows' wide screens. On the Spot's round screen, set **Layout mode** in Kiosk Satellite's Sendspin settings to **Vertical**.
-- **The system update names the Echo Show and links to the upstream repository.** Kiosk Satellite's remote admin calls the image LineageOS for the Echo Show and links to [jxlarrea/lineageos-echo-kiosk-satellite](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite), which has no Spot releases. The update itself and its release notes link come from EchoService, so they are the Spot's, from [meiser79/lineageos-echo-kiosk-satellite](https://github.com/meiser79/lineageos-echo-kiosk-satellite/releases).
+- **The image.** Kiosk Satellite's **About > System** names it LineageOS 18.1 Kiosk Satellite Edition, with its version and build date, and links to this repository and this guide. Kiosk Satellite 2026.12.42 or later also shows Echo Spot (1st gen) as the **Device model**.
+- **System updates** go through EchoService's `me.jxl.kiosk.rom.IRomUpdateService`, the custom ROM update interface, instead of the Echo Shows' own. The image has no `ro.echo.ota`, which would have Kiosk Satellite take the Echo Shows' path. In **Settings > Device > Updates**, Kiosk Satellite's **ROM update feed URL** points EchoService at another releases list. It stays in `persist.echo.ota.custom_url` and goes before `persist.echo.ota.releases`. Clear it to go back to this repository's releases.
+- **12 dB of microphone base gain** under **Microphone gain**, as on the Echo Show 5, whose microphone path the Spot shares. 0 dB is then the Spot's right level. Kiosk Satellite sets **Microphone gain** back to 0 dB once when it first sees the base gain.
+- **Now Playing in the Vertical layout** on a fresh install, for the round screen.
+- **The microphone settings every Echo image pins:** the raw `MIC` capture, its format on automatic and Kiosk Satellite's own echo canceller, hidden from the settings.
 
 ### The button
 

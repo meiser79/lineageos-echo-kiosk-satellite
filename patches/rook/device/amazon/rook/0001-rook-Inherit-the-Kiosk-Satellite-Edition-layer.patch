@@ -3,16 +3,21 @@ rook: Inherit the Kiosk Satellite Edition layer
 lineage_rook inherits the layer every Echo shares, the layer every Echo
 Show shares and the rook additions, which stage-tree.sh copies into the
 tree. The model gets (KS), so Home Assistant and the router show that the
-Spot runs this image.
+Spot runs this image. ECHO_ROM_MANIFEST has the Show layer leave out
+ro.echo.ota: the Spot describes itself to Kiosk Satellite with rom.json
+and RomUpdateService, Kiosk Satellite's custom ROM contract.
 
 diff --git a/lineage_rook.mk b/lineage_rook.mk
 index 1bc745a..f543972 100644
 --- a/lineage_rook.mk
 +++ b/lineage_rook.mk
-@@ -12,11 +12,18 @@ $(call inherit-product, device/amazon/rook/device.mk)
+@@ -12,11 +12,21 @@ $(call inherit-product, device/amazon/rook/device.mk)
  # Inherit some common LineageOS stuff.
  $(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
  
++# Kiosk Satellite's custom ROM contract in place of ro.echo.ota (show.mk).
++ECHO_ROM_MANIFEST := true
++
 +# Inherit the Kiosk Satellite Edition layer.
 +$(call inherit-product, vendor/kiosk-satellite/config/common.mk)
 +$(call inherit-product, vendor/kiosk-satellite/config/show.mk)

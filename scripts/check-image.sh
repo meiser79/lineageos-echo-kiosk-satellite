@@ -131,7 +131,24 @@ else
   must_not_have "${DOT_PARTS[@]}"
   RELEASE_PROP_NAME=ro.echo.release
   RELEASE_PROP_FILE=META-INF/com/kiosk-satellite/release.prop
-  [[ "$(prop ro.echo.ota)" == 1 ]] || fail "ro.echo.ota is not 1"
+  if [[ "$DEVICE" == rook ]]; then
+    # Kiosk Satellite's custom ROM contract: rom.json names EchoService's
+    # RomUpdateService, and ro.echo.ota, which would win over it, is out.
+    [[ -z "$(prop ro.echo.ota)" ]] || fail "ro.echo.ota is set, which hides rom.json's updater"
+    must_have "etc/kiosk-satellite/rom\.json$"
+    rom_json="$(unzip -p "$TARGET_FILES" SYSTEM/etc/kiosk-satellite/rom.json 2>/dev/null || true)"
+    python3 -I -c '
+import json, sys
+rom = json.loads(sys.stdin.read())
+assert rom["schemaVersion"] == 1
+assert rom["rom"]["repository"] == "https://github.com/meiser79/lineageos-echo-kiosk-satellite"
+assert rom["ota"]["package"] == "me.jxl.echo.service"
+assert rom["ota"]["descriptor"] == "me.jxl.kiosk.rom.IRomUpdateService"
+' <<<"$rom_json" 2>/dev/null || fail "rom.json is not the Spot's custom ROM manifest"
+  else
+    [[ "$(prop ro.echo.ota)" == 1 ]] || fail "ro.echo.ota is not 1"
+    must_not_have "etc/kiosk-satellite/rom\.json$"
+  fi
   grep -q '^ro\.biscuit\.' <<<"$BUILD_PROP" && fail "build.prop has ro.biscuit properties, which are the Echo Dot's"
   grep -q '^ro\.biscuit\.' <<<"$DEFAULT_PROP" && fail "default.prop has ro.biscuit properties, which are the Echo Dot's"
   # The screen's parts, which the Dot leaves out.

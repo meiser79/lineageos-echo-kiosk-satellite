@@ -70,3 +70,14 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 # ?per_page=100: the build splits a property at every = and drops the value.
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     persist.echo.ota.releases=https://api.github.com/repos/meiser79/lineageos-echo-kiosk-satellite/releases
+
+# Kiosk Satellite's custom ROM manifest (kiosksatellite.com/docs/custom-roms):
+# the image's name, device, version and repository for Settings > About >
+# System, the Spot's hardware (a screen, no battery, the microphone capture
+# and the Echo Show 5's 12 dB base gain, as the amznaec passthrough adds
+# none), the system updates through EchoService's RomUpdateService and the
+# microphone settings Kiosk Satellite pins on the Echo images. lineage_rook.mk
+# sets ECHO_ROM_MANIFEST, so show.mk leaves ro.echo.ota out and Kiosk
+# Satellite reads this instead.
+PRODUCT_COPY_FILES += \
+    device/kiosk-satellite/rook/rom.json:$(TARGET_COPY_OUT_SYSTEM)/etc/kiosk-satellite/rom.json

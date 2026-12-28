@@ -7,62 +7,55 @@
 </h1>
 
 <p align="center">
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=checkers"><img src="https://kiosksatellite.com/badges/echo/checkers.svg" alt="Echo Show 5 (1st gen) release"></a>    
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=cronos"><img src="https://kiosksatellite.com/badges/echo/cronos.svg" alt="Echo Show 5 (2nd gen) release"></a>
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=crown"><img src="https://kiosksatellite.com/badges/echo/crown.svg" alt="Echo Show 8 (1st gen) release"></a>
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=athena"><img src="https://kiosksatellite.com/badges/echo/athena.svg" alt="Echo Show 8 (2nd gen) release"></a>
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=biscuit"><img src="https://kiosksatellite.com/badges/echo/biscuit.svg" alt="Echo Dot (2nd gen) release"></a>
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=donut"><img src="https://kiosksatellite.com/badges/echo/donut.svg" alt="Echo Dot (3rd gen) release"></a>
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=cannoli"><img src="https://kiosksatellite.com/badges/echo/cannoli.svg" alt="Echo Dot (5th gen) release"></a>
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=radar"><img src="https://kiosksatellite.com/badges/echo/radar.svg" alt="Echo (2nd gen) release"></a>
-<a href="https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases?q=rook"><img src="https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjxlarrea%2Flineageos-echo-kiosk-satellite%2Fmain%2FCHANGELOG-rook.md&search=%23%23%20%28%5Cd%7B4%7D%5C.%5Cd%2B%5C.%5Cd%2B%29%20-&replace=%241&label=Rook&style=for-the-badge&cacheSeconds=3600&color=18bcf2" alt="Echo Spot (1st gen) release"></a>
+<a href="https://github.com/meiser79/lineageos-echo-kiosk-satellite/releases?q=rook"><img src="https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmeiser79%2Flineageos-echo-kiosk-satellite%2Fmain%2FCHANGELOG-rook.md&search=%23%23%20%28%5Cd%7B4%7D%5C.%5Cd%2B%5C.%5Cd%2B%29%20-&replace=%241&label=Rook&style=for-the-badge&cacheSeconds=3600&color=18bcf2" alt="Echo Spot (1st gen) release"></a>
 </p>
 
 <p align="center">
-<a href="https://buymeacoffee.com/jxlarrea"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee"></a>
+<a href="https://ko-fi.com/meiser79"><img src="https://img.shields.io/badge/Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support me on Ko-fi"></a>
 </p>
 
-LineageOS 18.1 (Android 11) images for Amazon Echo devices, tuned to run [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) for Home Assistant. The Echo Shows and the Echo Spot run the full Kiosk Satellite experience on their screens. The Echo and the Echo Dots have no screen, so they run Kiosk Satellite headless as a voice satellite, intercom and speaker. The images for the MT8163 Echos are built from one shared base, [R0rt1z2](https://github.com/R0rt1z2)'s LineageOS 18.1 port in [amazon-oss](https://github.com/amazon-oss). The Echo Show 8 (2nd gen) has a different chip and runs this repository's own port. Every image has the Kiosk Satellite Edition layer on top.
+<p align="center">
+<a href="https://kiosksatellite.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/main/assets/badges/works-with-kiosk-satellite-dark.svg">
+    <img alt="Works with Kiosk Satellite" src="https://raw.githubusercontent.com/jxlarrea/kiosk-satellite/main/assets/badges/works-with-kiosk-satellite.svg" height="56">
+  </picture>
+</a>
+</p>
+
+LineageOS 18.1 (Android 11) for the Amazon Echo Spot (1st gen), tuned to run [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) for Home Assistant. The Spot runs the full Kiosk Satellite experience on its round screen. The image is built from [R0rt1z2](https://github.com/R0rt1z2)'s LineageOS 18.1 port in [amazon-oss](https://github.com/amazon-oss), with the Kiosk Satellite Edition layer of [jxlarrea/lineageos-echo-kiosk-satellite](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite) on top. It describes itself to Kiosk Satellite as a [custom ROM](https://kiosksatellite.com/docs/custom-roms/).
 
 <div align="center">
 
 | Device | Codename | Model |
 | --- | --- | --- |
-| [Echo (2nd gen)](docs/echo-2nd-gen.md) | `radar` | XC56PY |
-| [Echo Dot (2nd gen)](docs/echo-dot.md) | `biscuit` | RS03QR |
-| [Echo Dot (3rd gen)](docs/echo-dot-3rd-gen.md) | `donut` | D9N29T |
-| [Echo Dot (5th gen)](docs/echo-dot-5th-gen.md) | `cannoli` | C2N6L4 |
-| [Echo Show 5 (1st gen)](docs/echo-show-5-1st-gen.md) | `checkers` | H23K37 |
-| [Echo Show 5 (2nd gen)](docs/echo-show-5.md) | `cronos` | C76N8S |
-| [Echo Show 8 (1st gen)](docs/echo-show-8.md) | `crown` | C7H6N3 |
-| [Echo Show 8 (2nd gen)](docs/echo-show-8-2nd-gen.md) | `athena` | A8H3N2 |
 | [Echo Spot (1st gen)](docs/echo-spot.md) | `rook` | VN94DQ |
 
 </div>
 
-Each image leaves out what Kiosk Satellite never uses on that device, installs Kiosk Satellite on its first boot with every permission it needs and installs new releases of the image from this repository. The device's guide lists everything its image does.
+The image leaves out what Kiosk Satellite never uses on the Spot, installs Kiosk Satellite on its first boot with every permission it needs and installs new releases of the image from this repository. [The guide](docs/echo-spot.md) lists everything the image does. The other Echos have their images in [jxlarrea/lineageos-echo-kiosk-satellite](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite).
 
 ## Installing
 
-1. **Unlock the device and install TWRP.** [Unlocking](docs/unlocking.md) covers each device. [Getting into TWRP](docs/twrp.md) covers starting TWRP and checking its version.
-2. **Install the image** with the steps in the device's guide.
+1. **Unlock the Spot and install TWRP.** See [Unlocking](docs/unlocking.md#echo-spot-1st-gen). [Getting into TWRP](docs/twrp.md) covers starting TWRP and checking its version.
+2. **Install the image** with the steps in [the guide](docs/echo-spot.md).
 
-The images come from the [releases](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/releases). Each release is for one device, with the device in its title and its codename in its tag, such as **Echo Dot (2nd gen) 2026.10.6** tagged `biscuit-2026.10.6`. The device's guide links its releases.
+The image comes from the [releases](https://github.com/meiser79/lineageos-echo-kiosk-satellite/releases?q=rook), titled **Echo Spot (1st gen)** with the version and tagged with the codename, such as `rook-2026.12.6`.
 
 ## Updating
 
-Once a device runs its image, the image installs new releases over the air. Home Assistant shows a new release on the device's **Firmware** update entity. Kiosk Satellite shows it in its remote admin. The device's guide covers the details. An Echo on a network without Internet access can [update from your own server](docs/offline-updates.md).
+Once the Spot runs the image, it installs new releases over the air. Home Assistant shows a new release on the Spot's **Firmware** update entity. Kiosk Satellite shows it in its remote admin. [The guide](docs/echo-spot.md) covers the details. A Spot on a network without Internet access can [update from your own server](docs/offline-updates.md).
 
 ## Building
 
-See [Building](docs/building.md). Builds run in Docker from one LineageOS 18.1 tree for every device.
+See [Building](docs/building.md). `make rook` builds the image in Docker.
 
 ## Thank you for your support
 
-Thank you to everyone who supports my work through [Buy Me a Coffee](https://buymeacoffee.com/jxlarrea). I test everything on real hardware, which means buying devices to reproduce issues and check changes across different manufacturers and Android flavors. Your contributions help cover those purchases and make that testing possible.
+Thank you to everyone who supports my work through [Ko-fi](https://ko-fi.com/meiser79).
 
 <p align="center">
-<a href="https://buymeacoffee.com/jxlarrea"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee"></a>
+<a href="https://ko-fi.com/meiser79"><img src="https://img.shields.io/badge/Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support me on Ko-fi"></a>
 </p
 
 ## Credits

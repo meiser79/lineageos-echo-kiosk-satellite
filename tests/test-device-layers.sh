@@ -50,6 +50,22 @@ for show in crown cronos checkers rook; do
   inherits "$show" | grep -q 'vendor/kiosk-satellite/config/show.mk' || fail "$show does not inherit show.mk"
 done
 
+# The Echo Spot follows Kiosk Satellite's custom ROM contract: it sets
+# ECHO_ROM_MANIFEST before show.mk, which then leaves ro.echo.ota out, and
+# ships rom.json. The Echo Shows keep ro.echo.ota.
+grep -qh '^+ECHO_ROM_MANIFEST := true' patches/rook/device/amazon/rook/*.patch || fail "rook does not set ECHO_ROM_MANIFEST"
+for show in crown cronos checkers; do
+  ! grep -qh 'ECHO_ROM_MANIFEST' patches/"$show"/device/amazon/"$show"/*.patch || fail "$show sets ECHO_ROM_MANIFEST"
+done
+! grep -q 'ECHO_ROM_MANIFEST' sources/device/amazon/athena/lineage_athena.mk || fail "athena sets ECHO_ROM_MANIFEST"
+grep -q 'ifneq ($(ECHO_ROM_MANIFEST),true)' common/config/show.mk || fail "show.mk sets ro.echo.ota without ECHO_ROM_MANIFEST"
+grep -q 'device/kiosk-satellite/rook/rom.json:$(TARGET_COPY_OUT_SYSTEM)/etc/kiosk-satellite/rom.json' device/rook/device.mk \
+  || fail "the rook layer does not ship rom.json"
+python3 -I -c 'import json, sys; json.load(open(sys.argv[1]))' device/rook/rom.json || fail "device/rook/rom.json is not JSON"
+for dev in device/crown device/cronos device/checkers device/athena; do
+  [[ ! -e "$dev/rom.json" ]] || fail "$dev has a rom.json"
+done
+
 # Each Echo Show and the Echo Spot get their own device layer and no other's.
 for show in crown cronos checkers rook; do
   inherits "$show" | grep -q "device/kiosk-satellite/$show/device.mk" || fail "$show does not inherit its device layer"

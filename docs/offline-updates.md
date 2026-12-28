@@ -16,7 +16,7 @@ The codenames are `radar` for the Echo (2nd gen), `biscuit` for the Echo Dot (2n
 
 ## Mirror the newest releases
 
-Run this on a computer with Internet access, inside the folder your web server publishes. Set `BASE` to the folder's address as the Echos reach it and `DEVICES` to the codenames you have:
+Run this on a computer with Internet access, inside the folder your web server publishes. Set `BASE` to the folder's address as the Echos reach it and `DEVICES` to the codenames you have. For the Echo Spot (1st gen), set `REPO` to `meiser79/lineageos-echo-kiosk-satellite`, which has its releases. If you also have other Echos, give each repository a folder of its own:
 
 ```sh
 BASE=http://nas.local/echo
@@ -37,7 +37,17 @@ Run it again for each new release. You can delete older zips, since EchoService 
 
 ## Point the Echo at the folder
 
-Run this once for each Echo, with the address of `echo-releases.json` in your folder. On an Echo Show or the Echo Spot:
+Run this once for each Echo, with the address of `echo-releases.json` in your folder. On the Echo Spot (1st gen), from release 2026.12.7:
+
+```sh
+adb shell setprop persist.echo.ota.custom_url http://nas.local/echo/echo-releases.json
+adb shell echo_service update check
+adb shell echo_service update status
+```
+
+On the Spot, **ROM update feed URL** in Kiosk Satellite's **Settings > Device > Updates** sets the same property, so you can enter the address there instead. The address can have up to 91 characters.
+
+On an Echo Show:
 
 ```sh
 adb shell setprop persist.echo.ota.releases http://nas.local/echo/echo-releases.json
@@ -53,13 +63,13 @@ adb shell biscuit_service update check
 adb shell biscuit_service update status
 ```
 
-`update status` then shows the newest release in the folder. The setting stays across restarts and updates. To go back to GitHub, set it to nothing:
+`update status` then shows the newest release in the folder. The setting stays across restarts and updates. To go back to GitHub, set the same property to nothing, such as on the Echo Spot:
 
 ```sh
-adb shell setprop persist.echo.ota.releases ""
+adb shell setprop persist.echo.ota.custom_url ""
 ```
 
-On the Echo and the Echo Dots, use `persist.biscuit.ota.releases`.
+On the Echo Spot, leave `persist.echo.ota.releases` alone. Its image sets it to the repository that has its releases. Setting it to nothing makes the Spot look in the upstream repository, which has none for it.
 
 ## How it works
 

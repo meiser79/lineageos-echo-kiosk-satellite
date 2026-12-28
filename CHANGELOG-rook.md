@@ -2,6 +2,16 @@
 
 All notable changes to the Echo Spot (1st gen) (`rook`) image are documented here. The [Echo (2nd gen)](CHANGELOG-radar.md), [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Dot (3rd gen)](CHANGELOG-donut.md), [Echo Dot (5th gen)](CHANGELOG-cannoli.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md), [Echo Show 8 (1st gen)](CHANGELOG-crown.md) and [Echo Show 8 (2nd gen)](CHANGELOG-athena.md) have their own.
 
+## 2026.12.7 - 2026-12-28
+
+### Changed
+- **The Spot is a custom ROM for Kiosk Satellite.** The image describes itself with Kiosk Satellite's [custom ROM](https://kiosksatellite.com/docs/custom-roms/) manifest, `/system/etc/kiosk-satellite/rom.json`, instead of passing for an Echo Show. Kiosk Satellite's **About > System** now names it LineageOS 18.1 Kiosk Satellite Edition and links to this repository and the Spot's guide, not to the upstream repository, which has no Spot releases. Kiosk Satellite 2026.12.42 or later also shows Echo Spot (1st gen) on the **Device model** row. See [How Kiosk Satellite knows the Spot](docs/echo-spot.md#how-kiosk-satellite-knows-the-spot).
+- **System updates through the custom ROM interface.** EchoService also offers its updates as `me.jxl.kiosk.rom.IRomUpdateService`, which the manifest names, and the image no longer sets `ro.echo.ota`. Kiosk Satellite's **ROM update feed URL** sets another releases list in `persist.echo.ota.custom_url`. Clearing it returns to this repository's releases.
+
+### Fixed
+- **The microphone comes in at the right level.** Kiosk Satellite added no base gain under **Microphone gain** on the Spot, so it heard about 12 dB quieter than an Echo Show 5, whose microphone path it shares. The manifest gives it the Echo Show 5's 12 dB. Kiosk Satellite sets **Microphone gain** back to 0 dB once, so a gain you set by hand to make up for it goes away. Leave it at 0 dB.
+- **Now Playing starts in the Vertical layout** on a fresh install, for the round screen, instead of the Echo Shows' Horizontal one.
+
 ## 2026.12.6 - 2026-12-26
 
 ### Fixed
