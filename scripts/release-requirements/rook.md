@@ -1,3 +1,3 @@
 The Spot needs R0rt1z2's amonet with TWRP 3.7.0_9-0. See [Unlocking](docs/unlocking.md#echo-spot-1st-gen).
 
-Kiosk Satellite needs to be 2026.11.1 or newer. Its echo canceller is built for the raw microphone the image gives it, so update Kiosk Satellite on the Spot too. Amazon's wake word engine through pryond requires Kiosk Satellite 2026.11.14 or newer.
+Kiosk Satellite needs to be 2026.12.41 or newer, the first version that supports custom ROMs. Update Kiosk Satellite on the Spot before you install this release. An older version does not show the image's system updates and does not give the microphone its base gain.

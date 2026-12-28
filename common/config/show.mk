@@ -42,8 +42,14 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/ota/release-key.pem:$(TARGET_COPY_OUT_SYSTEM)/etc/echo-ota/release-key.pem
 
 # In system/build.prop, where releasetools.py reads the release from.
+# ro.echo.ota has Kiosk Satellite use EchoService's IEchoService. A Show
+# that sets ECHO_ROM_MANIFEST to true before it inherits this file leaves it
+# out and ships /system/etc/kiosk-satellite/rom.json instead, which names
+# EchoService's RomUpdateService (Kiosk Satellite's custom ROM contract).
+ifneq ($(ECHO_ROM_MANIFEST),true)
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.echo.ota=1
+endif
 ifneq ($(BISCUIT_RELEASE),)
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.echo.release=$(BISCUIT_RELEASE)

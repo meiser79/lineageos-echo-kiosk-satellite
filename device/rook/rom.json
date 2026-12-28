@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "rom": {
+    "id": "lineageos-echo-spot-ks",
+    "name": "LineageOS 18.1 Kiosk Satellite Edition",
+    "device": "Echo Spot (1st gen)",
+    "versionProperty": "ro.echo.release",
+    "buildDateProperty": "ro.build.date",
+    "maintainer": "Peter Meiser",
+    "maintainerUrl": "https://github.com/meiser79",
+    "repository": "https://github.com/meiser79/lineageos-echo-kiosk-satellite",
+    "guideUrl": "https://github.com/meiser79/lineageos-echo-kiosk-satellite/blob/main/docs/echo-spot.md",
+    "license": "Apache-2.0"
+  },
+  "hardware": {
+    "headless": false,
+    "hasBattery": false,
+    "fixedMicCapture": true,
+    "micBaseGainDb": 12
+  },
+  "ota": {
+    "enabled": true,
+    "package": "me.jxl.echo.service",
+    "descriptor": "me.jxl.kiosk.rom.IRomUpdateService",
+    "changedAction": "me.jxl.kiosk_satellite.rom.SYSTEM_UPDATE_CHANGED",
+    "rebootMode": "single",
+    "supportsCustomUrl": true
+  },
+  "defaults": {
+    "sendspin.fullscreen_layout": "vertical"
+  },
+  "pinned": {
+    "audio.mic_capture_mode": "mic",
+    "audio.mic_capture_format": "auto",
+    "audio.software_echo_cancellation": true
+  },
+  "hidden": [
+    "audio.mic_capture_mode",
+    "audio.mic_capture_format",
+    "audio.software_echo_cancellation"
+  ]
+}
