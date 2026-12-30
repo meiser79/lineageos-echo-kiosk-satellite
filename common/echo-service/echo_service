@@ -21,6 +21,9 @@ Wi-Fi:
   wifi connect <ssid> [password] join a network, open if no password, WPA3 if
                                  it only offers WPA3
   wifi on|off
+  wifi country [<code>|default]  the country whose Wi-Fi rules apply, such as DE.
+                                 It decides which channels Wi-Fi may use. Only
+                                 on the Echo Spot
 
 Bluetooth:
   bt [status]                    on or off, the role and the paired devices
@@ -152,6 +155,49 @@ ks() {
     esac
 }
 
+wifi_country() {
+    # Only the Wi-Fi driver of the Echo Spot takes a country from Android. The
+    # Echo Shows' library for wpa_supplicant sends it in a form their drivers
+    # do not read, so those drivers stay on the worldwide rules, which have
+    # channels 12 and 13.
+    if [ "$(getprop ro.product.device)" != rook ]; then
+        echo "This Echo's Wi-Fi follows the worldwide rules, which include 2.4 GHz channels 12 and 13. It takes no country."
+        [ -z "$1" ]
+        exit
+    fi
+    # Android's Wi-Fi service reads this setting as its default country (the
+    # WifiCountryCode patch) and takes a change while Wi-Fi is not connected,
+    # or when the connection ends.
+    case "$1" in
+        '')
+            ;;
+        default|DEFAULT)
+            settings delete global wifi_country_code >/dev/null
+            ;;
+        [A-Za-z][A-Za-z])
+            settings put global wifi_country_code "$(printf %s "$1" | tr a-z A-Z)"
+            ;;
+        *)
+            echo "expected a two-letter country code such as DE or default, not '$1'" >&2
+            exit 2
+            ;;
+    esac
+    # Android writes a changed setting to disk about a quarter of a second
+    # later, and adb reboot does not wait for it. Without this wait, a restart
+    # right after the command loses the change.
+    [ -n "$1" ] && sleep 2
+    country=$(settings get global wifi_country_code)
+    case "$country" in
+        [A-Za-z][A-Za-z])
+            echo "Wi-Fi country: $country"
+            ;;
+        *)
+            echo "Wi-Fi country: not set"
+            ;;
+    esac
+    [ -z "$1" ] || echo "Restart with adb reboot for it to take effect"
+}
+
 # Kernel messages need root (adb root). Wi-Fi passwords are in none of these.
 logs() {
     name=echo-logs-$(date +%Y%m%d-%H%M%S)
@@ -182,6 +228,10 @@ case "$1" in
         logs
         ;;
     *)
-        send "$@"
+        if [ "$1 $2" = "wifi country" ]; then
+            wifi_country "$3"
+        else
+            send "$@"
+        fi
         ;;
 esac

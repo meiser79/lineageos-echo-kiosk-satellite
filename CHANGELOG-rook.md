@@ -2,6 +2,11 @@
 
 All notable changes to the Echo Spot (1st gen) (`rook`) image are documented here. The [Echo (2nd gen)](CHANGELOG-radar.md), [Echo Dot (2nd gen)](CHANGELOG-biscuit.md), [Echo Dot (3rd gen)](CHANGELOG-donut.md), [Echo Dot (5th gen)](CHANGELOG-cannoli.md), [Echo Show 5 (1st gen)](CHANGELOG-checkers.md), [Echo Show 5 (2nd gen)](CHANGELOG-cronos.md), [Echo Show 8 (1st gen)](CHANGELOG-crown.md) and [Echo Show 8 (2nd gen)](CHANGELOG-athena.md) have their own.
 
+## 2026.12.8 - 2026-12-30
+
+### Added
+- **The Wi-Fi country can be set** ([#45](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/discussions/45#discussioncomment-20918934)). Android gave the Spot's Wi-Fi driver no country, so the driver kept some channels off and the Spot did not find a 5 GHz network on channel 108, for example. `adb shell echo_service wifi country DE` now sets the country, with your own two-letter code, and `adb shell echo_service wifi country default` clears it again. It takes effect after a restart and stays through restarts and updates. Without a country the Spot's Wi-Fi works as before. See [Network](docs/echo-spot.md#network).
+
 ## 2026.12.7 - 2026-12-28
 
 ### Changed

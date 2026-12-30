@@ -268,6 +268,16 @@ adb shell settings put global ble_scan_balanced_interval_ms 120
 ### Network
 
 - **2.4 GHz after a boot.** Android's first scan after a boot can miss a radio, so Android can join the 2.4 GHz radio of a network that also has 5 GHz. About 30 seconds after the first connection of a boot, EchoService scans once. If the same network has a 5 GHz radio that Android would pick, EchoService reconnects so Android can choose again. Wi-Fi drops for a few seconds when that happens. A network locked to one access point stays where it is.
+- **Wi-Fi country.** The Spot has no SIM to learn its country from, and without a country its Wi-Fi driver keeps some channels off. If the Spot does not find your network, for example a 5 GHz network on channel 108, run the first command with your country's two-letter code. The second command shows the country and the third clears it again:
+
+  ```sh
+  adb shell echo_service wifi country DE
+  adb shell echo_service wifi country
+  adb shell echo_service wifi country default
+  ```
+
+  Then restart the Spot with `adb reboot`. The country stays through restarts and updates. It also decides which channels the Spot may not use. Most of Europe has no channels 149 to 165, for example, so set the country the Spot is in.
+
 - **WPA3.** `echo_service wifi connect` scans for the network first, which can take up to 15 seconds. It saves a network that only offers WPA3 as WPA3 and any other network as WPA2, including a network in WPA2/WPA3 transition mode. It replaces a saved network of the same name that uses the other kind.
 - **Private DNS.** Android keeps its Private DNS setting on Automatic, as LineageOS 18.1 ships it. In this mode Android sends DNS lookups over TLS to any DNS server on the network that supports it and stops using the others. If your router hands out a public DNS server such as 8.8.8.8 next to your local one, every lookup goes to the public server. A name your local DNS server points to a local address, such as your Home Assistant address, then resolves to its public address instead. If a login page or a proxy sits in front of that public address, Kiosk Satellite cannot reach Home Assistant through it and voice answers do not play ([#63](https://github.com/jxlarrea/lineageos-echo-kiosk-satellite/issues/63)). To see which servers Android picked, run:
 
@@ -350,6 +360,7 @@ adb shell setprop persist.echo.ks_install 0
 adb shell echo_service status
 adb shell "echo_service wifi connect '<ssid>' '<password>'"
 adb shell echo_service wifi on|off
+adb shell echo_service wifi country ['<code>'|default]
 adb shell echo_service bt pair
 adb shell echo_service bt connect '<name>'
 adb shell echo_service bt on|off

@@ -299,6 +299,13 @@ case "$DEVICE" in
     # Balanced BLE scans in short windows, so the Broadcom controller keeps A2DP going.
     expect default_prop ro.echo.ble_scan_balanced_window_ms 30
     expect default_prop ro.echo.ble_scan_balanced_interval_ms 120
+    # The Wi-Fi service reads the country the owner set. A dex is compressed in
+    # the jar, so look in the unpacked one.
+    WIFI_JAR="$(mktemp)"
+    unzip -p "$TARGET_FILES" SYSTEM/apex/com.android.wifi/javalib/service-wifi.jar >"$WIFI_JAR"
+    [[ "$(unzip -p "$WIFI_JAR" 'classes*.dex' | grep -ac wifi_country_code)" != 0 ]] ||
+      fail "the Wi-Fi service does not read wifi_country_code"
+    rm -f "$WIFI_JAR"
     expect default_prop persist.sys.audio.noise_suppression ""
     expect prop ro.vendor.audio.asr_capture ""
     expect prop ro.vendor.audio.asr_capture_gain_db ""
